@@ -1,0 +1,30 @@
+# ========================================================
+# CLOUDFLARE PAGES & WORKERS CONFIGURATION
+# Portfolio: Jirapa Ruenranu (jirapa.pWeb)
+# ========================================================
+
+name = "jirapa-pweb"
+compatibility_date = "2024-04-01"
+pages_build_output_dir = "."
+
+# Custom Domain Mapping (Cloudflare DNS & Custom Domains)
+# Connects to https://jirapa.pweb or https://jirapa-pweb.pages.dev
+[vars]
+PORTFOLIO_OWNER = "Jirapa Ruenranu"
+PORTFOLIO_INSTITUTION = "Sripatum University (SPU) ICT"
+CUSTOM_DOMAIN = "jirapa.pweb"
+ENVIRONMENT = "production"
+
+# Cloudflare D1 Database Binding
+# Execute: npx wrangler d1 create jirapa-db
+# Execute: npx wrangler d1 execute jirapa-db --file=./schema.sql
+[[d1_databases]]
+binding = "DB"
+database_name = "jirapa-db"
+database_id = "d1-jirapa-portfolio-uuid-replace-with-real-id"
+
+# Cloudflare R2 Storage Bucket Binding (for Images & Certificate PDFs)
+# Execute: npx wrangler r2 bucket create jirapa-storage
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "jirapa-storage"
