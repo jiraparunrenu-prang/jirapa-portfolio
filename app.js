@@ -3,7 +3,7 @@
  * Sticky Navbar, Profile Picture, Theme Switcher, Smooth Scroll
  */
 
-const DEFAULT_AVATAR = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';
+const DEFAULT_AVATAR = 'รูปนักศึกษา.jpg';
 
 document.addEventListener('DOMContentLoaded', async () => {
   console.log('Jirapa Portfolio System Initialized // Cyber/Tech Theme');
